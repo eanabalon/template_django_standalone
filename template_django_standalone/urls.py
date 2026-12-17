@@ -4,10 +4,12 @@ from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 
-from template_django_standalone.views import root_view
+from template_django_standalone.views import health_live_view, health_ready_view, root_view
 
 urlpatterns = [
     path("", root_view, name="root"),
+    path("health/live/", health_live_view, name="health-live"),
+    path("health/ready/", health_ready_view, name="health-ready"),
     path("admin/", admin.site.urls),
 ]
 

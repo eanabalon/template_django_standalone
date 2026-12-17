@@ -64,6 +64,7 @@ CORS_ALLOW_METHODS = [
 
 # DRF, JWT, django-filter y Swagger. false deja Django, admin, auditlog y /.
 USE_DRF = os.environ.get("USE_DRF", "true").lower() == "true"
+HEALTHCHECK_CACHE_TTL = float(os.environ.get("HEALTHCHECK_CACHE_TTL", "3"))
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -122,6 +123,7 @@ if USE_DRF:
     }
 
 MIDDLEWARE = [
+    "template_django_standalone.middleware.HealthcheckMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
