@@ -47,3 +47,21 @@ Reglas de este repositorio. El cómo está en `README.md` y `docs/`. Es un proye
 - Imagen `python:3.12-slim-bookworm`, Poetry 2.1.3.
 - Arranque: `migrate --noinput` y `runserver 0.0.0.0:8000`.
 - Al renombrar el paquete, actualiza `DJANGO_SETTINGS_MODULE` en el `Dockerfile`.
+
+## Trabajar con agentes
+
+Flujo (taller, sesión 3): spec -> contrato y briefs -> builder -> revisor -> integrar.
+
+1. `.agents/skills/spec-repo` -> `docs/specs/<tarea>.md` (entrevista, pocas preguntas).
+2. `.agents/skills/repartir` -> `docs/briefs/<tarea>/contrato.md` (con su mapa) y un brief por tarea.
+3. **builder** (`.agents/agents/builder.md`): implementa un brief en su worktree.
+4. **revisor** (`.agents/agents/revisor.md`): revisa la rama contra el brief y el contrato -> APRUEBO / RECHAZO.
+5. Se integra lo aprobado y corre `pytest`.
+
+La spec, el contrato y los briefs se commitean. Hay un ejemplo completo en `docs/specs/eventos-produccion.md`
+y `docs/briefs/eventos-produccion/`.
+
+**Verificar** (lo que el builder y el revisor corren): ver «Tests y formato» más arriba
+(`poetry run pytest ... ` + Black/isort).
+
+Los roles viven en `.agents/agents/`. Antigravity los lee directo; OpenCode por `.opencode/agents/`.
