@@ -2,7 +2,7 @@
 name: revisor
 description: Revisa la rama de un brief contra el brief, el contrato y la spec. Solo lectura; termina con APRUEBO o RECHAZO.
 tools: [read_file, run_command, send_message]
-model: inherit
+model: gemini-4-hydrogen
 subagent: true
 ---
 
